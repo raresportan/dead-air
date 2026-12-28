@@ -2,8 +2,8 @@ const $=q=>document.querySelector(q),dialog=$('dialog')
 function resize(){$('#stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1440,innerHeight/900)+')'}
 onresize=resize;resize()
 const fresh=()=>({e:['time'],asked:[0,0,0,0],room:0,mute:false,end:null,started:false})
-let s=window.saved||fresh(),mode='title',who=0,line=0,file='time',digits='',attempt=[],ac,beat=0,playing=[],timer
-const save=()=>window.webkit?.messageHandlers.save.postMessage(JSON.stringify(s))
+let s=gameStorage.load()||fresh(),mode='title',who=0,line=0,file='time',digits='',attempt=[],ac,beat=0,playing=[],timer
+const save=()=>gameStorage.save(s)
 const has=id=>s.e.includes(id)
 function collect(id){if(!has(id))s.e.push(id);file=id;save()}
 function sound(f,d,v=.03,delay=0,clip=false){

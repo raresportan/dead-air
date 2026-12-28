@@ -1,0 +1,69 @@
+<style>
+#game-loading {
+  --load-background: radial-gradient(ellipse at 50% 43%, #26373c, #0a1116 71%);
+  --load-text: #f0dfc7;
+}
+#game-loading .load-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 116px;
+  height: 54px;
+  padding: 10px 12px;
+  border: 1px solid #bca587;
+  border-radius: 6px;
+  background: #080e12;
+  box-shadow: inset 0 0 14px #000a, 0 8px 20px #0008;
+}
+#game-loading .load-art i {
+  width: 5px;
+  height: 26px;
+  border-radius: 2px;
+  background: #f56c50;
+  box-shadow: 0 0 8px #f56c505c;
+  animation: dead-air-level .72s ease-in-out infinite alternate;
+}
+#game-loading .load-art i:nth-child(2n) { animation-delay: -.35s; }
+#game-loading .load-art i:nth-child(3n) { animation-delay: -.52s; }
+@keyframes dead-air-level {
+  from { transform: scaleY(.22); opacity: .52; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+#game-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--load-background);
+  color: var(--load-text);
+  text-align: center;
+  font: 1.15rem/1.35 Georgia, serif;
+  letter-spacing: .035em;
+}
+#game-loading p { margin: 0; }
+#game-loading button {
+  padding: .5em 1.1em;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#game-loading.load-failed .load-art { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #game-loading .load-art,
+  #game-loading .load-art i { animation: none; }
+}
+</style>
+<div id="game-loading" data-surface="#stage" data-images="night.png rooms.png cast.png" data-fonts="Anton Type Oswald">
+  <div class="load-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p role="status">Loading Dead Air…</p>
+  <button type="button" hidden>Retry</button>
+</div>
+<script defer src="loading.js"></script>

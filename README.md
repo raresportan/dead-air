@@ -1,6 +1,12 @@
 # Dead Air
 
+[Play in browser](https://raresportan.github.io/dead-air/)
+
 ![Dead Air gameplay screenshot](Studio.png)
+
+## Install for offline play
+
+Open [the browser game](https://raresportan.github.io/dead-air/) while online. Use the install option in Chrome or Edge, or **File → Add to Dock** in Safari on Mac. Open the installed game once while online. When **Ready to play offline** appears, the game files are stored on your device and you can launch it without a connection.
 
 Open Dead Air.app on macOS. This is a standalone, offline murder mystery set at WCR in 1948.
 
