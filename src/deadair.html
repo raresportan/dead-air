@@ -1,0 +1,117 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Type;src:url(fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:Oswald;src:url(fonts/oswald-latin-400-normal.woff2)}
+*{box-sizing:border-box;-webkit-user-select:none}
+body{margin:0;background:#050609;color:#efe9da;font:28px/1.35 Georgia;overflow:hidden}
+#stage,main,.full{position:absolute;width:1440px;height:900px;overflow:hidden}
+#stage{left:50%;top:50%}
+main{background:#0b1014;animation:fade .34s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes push{to{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+h1,h2,h3,p{margin:0;font-weight:normal}
+h1,h2,h3{font-family:Anton;text-transform:uppercase;line-height:1.04}
+h1{font-size:185px;letter-spacing:-5px;margin:17px 0 42px;transform:rotate(-4deg);transform-origin:left}
+h2{font-size:65px;margin:15px 0 20px}
+h3{font-size:39px}
+em{color:#ed3c30;font-style:normal}
+small,button,header,footer{font:22px Oswald;letter-spacing:2px;text-transform:uppercase;color:#eee7d9}
+small{font-size:19px;color:#ed7668;letter-spacing:4px}
+button{border:none;background:none;cursor:pointer;padding:11px 20px}
+button:hover,button.active{background:#ece6d8;color:#12161a}
+button:focus-visible{outline:2px solid #ee5842}
+.red{background:#b62922;color:white}
+.outline{border:1px solid #aaa49a}
+p{margin:20px 0}
+.cover{background:center/cover url(night.png);animation:push 17s ease-out both}
+.opening{position:absolute;left:94px;top:50%;transform:translateY(-50%);width:670px;text-shadow:0 3px 14px black}
+.opening article{width:560px}
+.opening p{font-size:29px;line-height:1.42}
+.opening button{margin:16px 13px 0 0}
+header,footer{position:absolute;left:0;right:0;background:#070a0df2;display:flex;align-items:center;padding:0 45px;gap:14px;z-index:3}
+header{height:92px;top:0;border-bottom:1px solid #74808b52}
+footer{bottom:0;height:100px;border-top:1px solid #74808b52}
+header button,footer button{font-size:20px}
+header .logo{font:38px Anton;letter-spacing:0;padding:0}
+header .logo:hover{color:white;background:none}
+.space{flex:1}
+.scene,.photo{background-image:url(rooms.png);background-size:201% 201%;background-position:var(--pos)}
+.scene:before{content:'';position:absolute;inset:0;background:linear-gradient(black,transparent 23%,transparent 68%,#000c)}
+.spot{position:absolute;transform:translate(-50%,-50%);padding:15px;z-index:1}
+.spot span{display:grid;place-items:center;width:39px;height:39px;border:2px solid #fff3da;border-radius:50%;background:#a4201d;box-shadow:0 2px 8px #000b;font:22px Type;padding:4px 0 0 2px}
+.spot:hover,.spot:focus{background:none;z-index:2}
+.spot:hover span{background:#fff3da;color:#111}
+.spot.done span{background:#0c1a21ce;border-color:#95b3b6;color:#aed1d5}
+.spot i{position:absolute;display:none;background:#050708ef;color:white;font:18px Oswald;white-space:nowrap;letter-spacing:1px;padding:8px 14px;bottom:62px;left:50%;transform:translateX(-50%)}
+.spot:hover i,.spot:focus i{display:block}
+.loc{position:absolute;top:122px;left:55px;text-shadow:0 2px 9px black;font:23px Type}
+.photo{background-image:url(cast.png)}
+.lineup{display:flex;height:480px;gap:15px;margin-top:55px}
+.lineup button{flex:1;text-align:left;background:#e2dcca;color:#181616;padding:10px;transform:rotate(-1deg);box-shadow:0 12px 30px #0008}
+.lineup button:nth-child(even){transform:rotate(1deg)}
+.lineup button:hover{transform:translateY(-12px)}
+.lineup .crop{height:340px;overflow:hidden;position:relative;margin-bottom:15px}
+.crop .photo{width:560px;height:350px;position:absolute;left:50%;transform:translateX(-50%)}
+.lineup small{font:18px Type;letter-spacing:0;color:#752724;display:block;margin:10px}
+.lineup strong{font:31px Anton;letter-spacing:0;margin:10px}
+.content{position:absolute;inset:127px 72px 110px}
+.wide{background:radial-gradient(ellipse at 38% 36%,#23303a,#080b0f)}
+.person{position:absolute;left:0;top:90px;width:725px;height:710px;overflow:hidden}
+.person .photo{position:absolute;left:-196px;width:1136px;height:710px}
+.person:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 65%,#0b1014),linear-gradient(transparent 62%,#070a0d)}
+.caption{position:absolute;bottom:60px;left:68px;z-index:2}
+.talk{position:absolute;left:763px;right:63px;top:48%;transform:translateY(-50%)}
+.talk p{font:32px/1.38 Georgia;min-height:180px;margin-bottom:31px}
+.talk button{display:block;width:100%;text-align:left;border-top:1px solid #41505b;font-size:21px;padding:14px}
+.file{display:grid;grid-template-columns:420px 1fr;gap:64px}
+.index{overflow:auto;scrollbar-color:#b73a31 #151c21;padding-right:10px}
+.index button,.list button{display:block;width:100%;text-align:left;border-bottom:1px solid #394047;font:21px Type;letter-spacing:0;text-transform:none;padding:15px 12px}
+.sheet{position:relative;background:repeating-linear-gradient(5deg,#4a2d1207 0 1px,transparent 1px 5px),linear-gradient(124deg,#e1d4b8,#f5edda,#ccbfa8);color:#242122;box-shadow:0 20px 40px #0009;transform:rotate(-.55deg);padding:54px}
+.sheet small{color:#9c261d}
+.sheet h2{font-size:48px;border-bottom:3px double #6d5947;padding-bottom:22px}
+.sheet p{font:26px/1.5 Type;margin:30px 0}
+.sheet button:not(.red){color:#241b19;border:1px solid}
+.sheet button:hover{background:#181818;color:#fff}
+dialog{background:#11191e;color:#eee5d3;border:1px solid #757675;box-shadow:0 12px 60px #0009;width:min(760px,85vw);padding:min(45px,5vh);font-size:min(27px,3.8vh)}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+dialog h3{margin:12px 0;font-size:1.42em}
+dialog button{font-size:.77em;margin-right:8px}
+dialog .list{max-height:40vh;overflow:auto;margin:15px 0}
+dialog .list button{font-size:.8em}
+.keys{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.keys button{border:1px solid #52616a;flex:1;padding:10px}
+#digits{font:1.8em Type;color:#ff8169;letter-spacing:.2em}
+.wave{display:flex;align-items:center;background:#060c0f;padding:12px 24px;margin:10px 0;gap:25px;height:103px}
+.wave canvas{width:670px;height:76px}
+.wave button{font-size:20px}
+.wave .play{width:220px;text-align:left}
+.wave.active{outline:2px solid #f65039}
+.wave:first-of-type{border-bottom:2px solid #ca4132}
+.guess{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin:60px 0}
+.guess button{background:#172128;text-align:left;padding:30px;font-size:27px;border-left:4px solid #99322c}
+.guess button:hover{background:#e8dfce}
+#music{position:absolute;bottom:21px;right:26px;z-index:5;font-size:17px;background:#0b1014c7}
+#music:hover{color:#ff7569}
+footer{padding-right:154px}
+.inspect{position:absolute;inset:0 0 100px;background:#020407}
+.negative{position:absolute;width:1200px;height:800px;left:120px;overflow:hidden}
+.print{width:100%;height:100%;background-position:var(--pos);background-size:var(--size) var(--size);cursor:zoom-in;transition:transform .28s}
+.print.magnified{transform:scale(1.7);cursor:zoom-out;transition:transform .28s}
+.slate,.remark{position:absolute;pointer-events:none;text-shadow:0 2px 6px black}
+.slate{top:0;left:0;padding:31px 62px 52px 44px;background:linear-gradient(145deg,#020406ee 25%,#020406ba 56%,transparent 78%)}
+.slate h3{margin-top:7px;font-size:35px}
+.remark{bottom:0;left:0;width:100%;text-align:center;font:italic 28px Georgia;padding:60px 48px 23px;background:linear-gradient(transparent,#030507f5)}
+.locked .negative{left:0;width:1020px;height:680px;top:60px}
+.locked .slate,.locked .remark{display:none}
+.lock{position:absolute;right:35px;top:147px;width:346px}
+.lock h2{font-size:57px}
+.lock #digits{margin:28px 0 20px;font-size:36px;min-height:50px}
+.lock .keys{display:grid;grid-template-columns:repeat(5,1fr);margin:24px 0}
+.lock .keys button{padding:14px 0}
+.lock>button{margin-right:15px}
+.inspect:has(.magnified) .remark,.inspect:has(.magnified) .slate{opacity:0}
+.sheet button{margin-right:10px;font-size:19px}
+</style>
+<div id="stage"><div id="view"></div><button id="music" data-act="sound"></button><dialog></dialog></div>
+<script>window.onerror=(m,u,l)=>window.report=m+' '+l</script><script src=case.js></script><script src=game.js></script>
