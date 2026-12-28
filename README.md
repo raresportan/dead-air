@@ -1,5 +1,7 @@
 # Dead Air
 
+![Dead Air gameplay screenshot](Studio.png)
+
 Open Dead Air.app on macOS. This is a standalone, offline murder mystery set at WCR in 1948.
 
 Search the four rooms using the numbered markers. Review discoveries under Evidence. In Interviews, get each suspect’s alibi before presenting an exhibit that contradicts it. The tape lab provides both audible piano cues and visible traces. Dialogue is written. There’s no countdown. Need a lead? gives a hint based on what you’ve discovered.
